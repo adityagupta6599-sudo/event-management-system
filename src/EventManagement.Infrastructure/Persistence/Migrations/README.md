@@ -1,0 +1,1 @@
+Generate the initial migration with `dotnet ef migrations add InitialCreate --project src/EventManagement.Infrastructure --startup-project src/EventManagement.API`. Review generated provider-specific SQL before production rollout.

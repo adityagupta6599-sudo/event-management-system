@@ -1,0 +1,6 @@
+import { CalendarDays, MapPin, Users } from 'lucide-react';
+import type { EventItem } from '../types';
+export function EventCard({ event, onBook, canBook }: { event: EventItem; onBook: (id: number) => void; canBook: boolean }) {
+  const date = new Date(event.startDateTime);
+  return <article className="event-card"><div className="event-art"><span className="category-pill">{event.category}</span><span className="date-tile"><b>{date.toLocaleDateString('en', { day: '2-digit' })}</b><small>{date.toLocaleDateString('en', { month: 'short' })}</small></span><span className="art-spark">✳</span></div><div className="event-content"><h3>{event.title}</h3><p className="event-description">{event.description}</p><div className="event-meta"><span><CalendarDays size={15}/>{date.toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric' })} · {date.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' })}</span><span><MapPin size={15}/>{event.venue}</span><span><Users size={15}/>{Math.max(event.capacity - event.confirmedBookings, 0)} seats remaining</span></div><button className="button button-dark full" disabled={!canBook} onClick={() => onBook(event.id)}>{canBook ? 'Reserve a seat' : 'Sign in to book'}<span>↗</span></button></div></article>;
+}

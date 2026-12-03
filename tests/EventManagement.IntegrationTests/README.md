@@ -1,0 +1,1 @@
+Integration tests can be added with `Microsoft.AspNetCore.Mvc.Testing` and a disposable SQL Server instance. Unit and frontend tests currently cover the core domain and key access/UI behavior without requiring cloud credentials.

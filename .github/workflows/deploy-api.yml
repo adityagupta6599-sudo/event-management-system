@@ -1,0 +1,21 @@
+name: Deploy API
+on:
+  push:
+    branches: [main]
+    paths: ['src/EventManagement.API/**', 'src/EventManagement.Infrastructure/**', 'src/EventManagement.Application/**', 'src/EventManagement.Domain/**']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet publish src/EventManagement.API/EventManagement.API.csproj -c Release -o publish
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_API_APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_API_PUBLISH_PROFILE }}
+          package: publish

@@ -1,0 +1,13 @@
+using EventManagement.Domain.Enums;
+namespace EventManagement.Application.DTOs;
+public record EventDto(int Id, string Title, string Description, EventCategory Category, string Venue, DateTime StartDateTime, DateTime EndDateTime, int Capacity, int ConfirmedBookings, int WaitlistedBookings, EventStatus Status, string OrganiserId);
+public record CreateEventRequest(string Title, string Description, EventCategory Category, string Venue, DateTime StartDateTime, DateTime EndDateTime, int Capacity);
+public record UpdateEventRequest(string Title, string Description, EventCategory Category, string Venue, DateTime StartDateTime, DateTime EndDateTime, int Capacity);
+public record RegisterRequest(string Email, string Password, string DisplayName);
+public record LoginRequest(string Email, string Password);
+public record ProfileRequest(string DisplayName, string? PhoneNumber);
+public record ForgotPasswordRequest(string Email);
+public record ResetPasswordRequest(string Token, string NewPassword);
+public record ChangeRoleRequest(string Role);
+public record SetActiveRequest(bool IsActive);
+public record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount);
