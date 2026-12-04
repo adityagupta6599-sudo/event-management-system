@@ -14,7 +14,7 @@ services:
   api:
     build:
       context: .
-      dockerfile: src/EventManagement.API/Dockerfile
+      dockerfile: backend/EventManagement.API/Dockerfile
     environment:
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__DefaultConnection: Server=sqlserver;Database=AdityaEvents;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True

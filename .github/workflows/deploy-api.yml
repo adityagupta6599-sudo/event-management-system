@@ -2,7 +2,7 @@ name: Deploy API
 on:
   push:
     branches: [main]
-    paths: ['src/EventManagement.API/**', 'src/EventManagement.Infrastructure/**', 'src/EventManagement.Application/**', 'src/EventManagement.Domain/**']
+    paths: ['backend/EventManagement.API/**', 'backend/EventManagement.Infrastructure/**', 'backend/EventManagement.Application/**', 'backend/EventManagement.Domain/**']
   workflow_dispatch:
 jobs:
   deploy:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet publish src/EventManagement.API/EventManagement.API.csproj -c Release -o publish
+      - run: dotnet publish backend/EventManagement.API/EventManagement.API.csproj -c Release -o publish
       - uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ vars.AZURE_API_APP_NAME }}

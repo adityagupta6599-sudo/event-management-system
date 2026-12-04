@@ -22,7 +22,7 @@ Passwords use ASP.NET Core Identity. Access tokens are signed JWTs with role cla
 1. Install .NET 8 SDK, Node 20+, and SQL Server (or use the compose file).
 2. Set `ConnectionStrings__DefaultConnection` and `Jwt__Key` (32+ random characters) using user secrets or environment variables.
 3. Set `SeedAdmin__Email` and `SeedAdmin__Password` only for the initial administrator. Development startup applies migrations and seeds roles/admin when configured; sample events are seeded in Development when the administrator is available.
-4. From the repository root, run `dotnet ef migrations add InitialCreate --project src/EventManagement.Infrastructure --startup-project src/EventManagement.API`, then `dotnet run --project src/EventManagement.API`.
-5. In `src/EventManagement.Web`, run `npm install`, set `VITE_API_URL` to the API `/api` base URL, then run `npm run dev`.
+4. From the repository root, run `dotnet ef migrations add InitialCreate --project backend/EventManagement.Infrastructure --startup-project backend/EventManagement.API`, then `dotnet run --project backend/EventManagement.API`.
+5. In `frontend/EventManagement.Web`, run `npm install`, set `VITE_API_URL` to the API `/api` base URL, then run `npm run dev`.
 
 For a production API, set `Database__ApplyMigrationsOnStartup=true` only when using a controlled deployment slot and a migration-reviewed release. Configure CORS via `Web__Origins__0`, JWT signing key via Azure Key Vault, and auth request limits via `RateLimiting:AuthPermitLimit` and `RateLimiting:AuthWindowMinutes`.

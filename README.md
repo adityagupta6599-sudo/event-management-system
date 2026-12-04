@@ -19,21 +19,21 @@ A full-stack event discovery, registration, waitlist, and reporting platform for
 
 ## Quick start
 
-Requirements: .NET 8 SDK, Node 20+, and SQL Server. See [architecture](docs/architecture.md) and [Azure deployment](docs/azure-deployment.md) for configuration details. This repository is a starter implementation: generate and commit the EF migration using the command below before relying on startup migrations.
+Requirements: .NET 8 SDK, Node 20+, and SQL Server. Backend projects are under `backend/`; the React app is under `frontend/`. See [architecture](docs/architecture.md) and [Azure deployment](docs/azure-deployment.md) for configuration details. This repository is a starter implementation: generate and commit the EF migration using the command below before relying on startup migrations.
 
 ```powershell
 $env:ConnectionStrings__DefaultConnection = "Server=localhost;Database=AdityaEvents;User Id=sa;Password=<local-secret>;TrustServerCertificate=True"
 $env:Jwt__Key = "<at-least-32-random-characters-from-a-secret-store>"
 $env:SeedAdmin__Email = "admin@example.com"
 $env:SeedAdmin__Password = "<strong-secret-password>"
-dotnet ef migrations add InitialCreate --project src/EventManagement.Infrastructure --startup-project src/EventManagement.API
-dotnet run --project src/EventManagement.API
+dotnet ef migrations add InitialCreate --project backend/EventManagement.Infrastructure --startup-project backend/EventManagement.API
+dotnet run --project backend/EventManagement.API
 ```
 
 In another terminal:
 
 ```powershell
-cd src/EventManagement.Web
+cd frontend/EventManagement.Web
 npm install
 $env:VITE_API_URL = "http://localhost:5000/api"
 npm run dev
@@ -45,7 +45,7 @@ The API Swagger UI is at `/swagger` in Development. The SPA dev server defaults 
 
 ```powershell
 dotnet test EventManagement.sln
-cd src/EventManagement.Web
+cd frontend/EventManagement.Web
 npm test
 npm run build
 ```

@@ -2,13 +2,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.Domain", "src\EventManagement.Domain\EventManagement.Domain.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270001}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.Domain", "backend\EventManagement.Domain\EventManagement.Domain.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270001}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.Application", "src\EventManagement.Application\EventManagement.Application.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270002}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.Application", "backend\EventManagement.Application\EventManagement.Application.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270002}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.Infrastructure", "src\EventManagement.Infrastructure\EventManagement.Infrastructure.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270003}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.Infrastructure", "backend\EventManagement.Infrastructure\EventManagement.Infrastructure.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270003}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.API", "src\EventManagement.API\EventManagement.API.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270004}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.API", "backend\EventManagement.API\EventManagement.API.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270004}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventManagement.UnitTests", "tests\EventManagement.UnitTests\EventManagement.UnitTests.csproj", "{A2F937C7-9E47-4C1D-A2C9-5ECA3A270005}"
 EndProject
