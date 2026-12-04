@@ -1,4 +1,4 @@
-import { ArrowUpRight, CalendarDays, LogOut, Menu, Ticket, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, LogOut, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
